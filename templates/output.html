@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Prediction Result</title>
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      height: 100vh;
+      background: url('https://img.freepik.com/free-vector/healthcare-technology-background-vector-blue_53876-117739.jpg') no-repeat center center fixed;
+      background-size: cover;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    .result-container {
+      background: rgba(255, 255, 255, 0.2);
+      backdrop-filter: blur(12px);
+      padding: 40px 30px;
+      border-radius: 20px;
+      text-align: center;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+      color: #00264d;
+      max-width: 500px;
+      width: 90%;
+    }
+
+    h1 {
+      font-size: 2.2rem;
+      margin-bottom: 25px;
+      color: #004080;
+    }
+
+    .diabetes-result {
+      font-size: 2rem;
+      font-weight: bold;
+      padding: 15px;
+      border-radius: 10px;
+      margin-bottom: 20px;
+      border: 2px solid;
+    }
+
+    .diabetic {
+      color: #a80000;
+      background: #ffe6e6;
+      border-color: #ff3333;
+    }
+
+    .non-diabetic {
+      color: #006400;
+      background: #e6ffe6;
+      border-color: #00cc66;
+    }
+
+    .btn-custom {
+      padding: 10px 25px;
+      background-color: #004080;
+      color: #fff;
+      border-radius: 10px;
+      text-decoration: none;
+      transition: background-color 0.3s ease;
+    }
+
+    .btn-custom:hover {
+      background-color: #003060;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="result-container">
+    <h1>Prediction Result</h1>
+    {% if predicted_dibities == 1 %}
+      <p class="diabetes-result diabetic">The patient is <strong>Diabetic</strong>.</p>
+    {% else %}
+      <p class="diabetes-result non-diabetic">The patient is <strong>Non-Diabetic</strong>.</p>
+    {% endif %}
+    <a href="/" class="btn btn-custom">Predict Again</a>
+  </div>
+
+</body>
+</html>
